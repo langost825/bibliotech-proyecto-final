@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Manejo de Excepciones - BiblioTech</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f4f6f9; }
+        .card { background: #fff; border: 1px solid #ccc; padding: 15px; margin-bottom: 15px; border-radius: 6px; position: relative; }
+        button { padding: 8px 14px; background: #1e3a5f; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+        #bannerCookies { position: absolute; top: 10px; left: 10px; right: 10px; background: #222; color: #fff; padding: 15px; z-index: 10; }
+    </style>
+</head>
+<body>
+<h2>Manejo de Excepciones - BiblioTech</h2>
+
+<div class="card">
+    <h3>1. Catálogo (StaleElementReferenceException)</h3>
+    <button id="btnActualizar" onclick="actualizarLista()">Actualizar lista</button>
+    <ul id="listaLibros">
+        <li>Java desde cero</li>
+        <li>Selenium paso a paso</li>
+        <li>Bases de datos</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h3>2. Código de descuento oculto (ElementNotInteractableException)</h3>
+    <label><input type="checkbox" id="chkCodigo" onchange="toggleCodigo()"> Tengo un código</label>
+    <input type="text" id="codigoOculto" style="display:none;" placeholder="Escriba su código">
+</div>
+
+<div class="card">
+    <h3>3. Boletín tapado por cookies (ElementClickInterceptedException)</h3>
+    <button id="btnSuscribir" onclick="document.getElementById('mensajeSuscripcion').innerText='Suscripción registrada'">Suscribirme</button>
+    <span id="mensajeSuscripcion"></span>
+    <div id="bannerCookies">
+        Usamos cookies para mejorar tu experiencia.
+        <button id="btnAceptarCookies" style="background:#d97706;" onclick="this.parentElement.style.display='none'">Aceptar</button>
+    </div>
+</div>
+
+<script>
+    function actualizarLista() {
+        const ul = document.getElementById('listaLibros');
+        ul.innerHTML = '<li>Java desde cero</li><li>Selenium paso a paso</li><li>Bases de datos</li>';
+    }
+    function toggleCodigo() {
+        const chk = document.getElementById('chkCodigo');
+        document.getElementById('codigoOculto').style.display = chk.checked ? 'inline-block' : 'none';
+    }
+</script>
+</body>
+</html>

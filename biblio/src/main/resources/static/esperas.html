@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Esperas en Selenium - BiblioTech</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f4f6f9; }
+        .card { background: #fff; border: 1px solid #ccc; padding: 15px; margin-bottom: 15px; border-radius: 6px; }
+        button { padding: 8px 14px; background: #1e3a5f; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+        button:disabled { background: #999; cursor: not-allowed; }
+        .ok { color: #155724; background: #d4edda; padding: 8px; margin-top: 10px; border-radius: 4px; display: inline-block; }
+    </style>
+</head>
+<body>
+<h2>Esperas en Selenium - BiblioTech</h2>
+
+<div class="card">
+    <h3>1. Buscar libro (Tarda 3 segundos)</h3>
+    <input type="text" id="txtBuscar" value="Java">
+    <button id="btnBuscar" onclick="buscarLibro()">Buscar</button>
+    <div id="zonaResultado"></div>
+</div>
+
+<div class="card">
+    <h3>2. Reservar libro (Se habilita en 4 segundos)</h3>
+    <button id="btnPreparar" onclick="prepararReserva()">Preparar reserva</button>
+    <button id="btnReservar" disabled onclick="confirmarReserva()">Reservar</button>
+    <span id="mensajeReserva"></span>
+</div>
+
+<div class="card">
+    <h3>3. Cargar catálogo (Desaparece en 3 segundos)</h3>
+    <button id="btnCatalogo" onclick="cargarCatalogo()">Cargar catálogo</button>
+    <span id="estadoCatalogo">Catálogo sin cargar</span>
+    <p id="cargando" style="display:none; color:#b85c00;">Cargando catálogo...</p>
+</div>
+
+<script>
+    function buscarLibro() {
+        const zona = document.getElementById('zonaResultado');
+        zona.innerHTML = '<span>Buscando...</span>';
+        const libro = document.getElementById('txtBuscar').value;
+        setTimeout(() => {
+            zona.innerHTML = `<p id="resultado" class="ok">${libro} desde cero - Disponible</p>`;
+        }, 3000);
+    }
+
+    function prepararReserva() {
+        const btn = document.getElementById('btnReservar');
+        btn.disabled = true;
+        setTimeout(() => { btn.disabled = false; }, 4000);
+    }
+
+    function confirmarReserva() {
+        document.getElementById('mensajeReserva').innerText = "Reserva registrada";
+    }
+
+    function cargarCatalogo() {
+        const cargando = document.getElementById('cargando');
+        const estado = document.getElementById('estadoCatalogo');
+        cargando.style.display = 'block';
+        setTimeout(() => {
+            cargando.style.display = 'none';
+            estado.innerText = "Catálogo cargado: 120 libros";
+        }, 3000);
+    }
+</script>
+</body>
+</html>

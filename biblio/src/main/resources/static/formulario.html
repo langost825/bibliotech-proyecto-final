@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Registro de lector - BiblioTech</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f8; color: #222; }
+        header { background: #1f4e79; color: #fff; padding: 14px 24px; }
+        header h1 { margin: 0; font-size: 24px; }
+        main { max-width: 820px; margin: 18px auto; padding: 0 16px; }
+        .alerta { background: #fff8c5; border: 1px solid #d4a72c; border-radius: 6px; padding: 10px 14px; cursor: pointer; margin-bottom: 14px; }
+        fieldset { background: #fff; border: 1px solid #d0d7de; border-radius: 8px; margin: 0 0 14px; padding: 10px 16px 14px; }
+        legend { font-weight: bold; color: #1f4e79; padding: 0 6px; }
+        label.campo { display: block; margin: 8px 0 3px; font-weight: bold; font-size: 14px; }
+        input[type=text], input[type=email], textarea, select { font-family: inherit; padding: 6px 8px; width: 100%; box-sizing: border-box; font-size: 14px; }
+        input:disabled { background: #eaeef2; color: #57606a; }
+        .opciones label { margin-right: 44px; font-size: 14px; }
+        .fila { display: flex; gap: 48px; } .fila > div { flex: 1; }
+        #nombreArchivo { margin-top: 8px; font-size: 14px; }
+        #vistaPrevia { display: none; max-height: 70px; margin-top: 8px; border: 1px solid #d0d7de; border-radius: 4px; }
+        .botones button { border: 0; padding: 9px 18px; border-radius: 4px; cursor: pointer; color: #fff; font-size: 14px; margin-right: 44px; }
+        #btnRegistrar { background: #1a7f37; } #btnLimpiar { background: #6e7781; }
+        #resultado { display: none; background: #fff; border: 2px solid #1a7f37; border-radius: 8px; padding: 10px 16px; margin-top: 14px; font-size: 14px; }
+        #resultado p { margin: 4px 0; }
+        #mensaje { font-weight: bold; margin-top: 10px; }
+        .ok { color: #1a7f37; } .error { color: #cf222e; }
+    </style>
+</head>
+<body>
+<header>
+    <h1 id="titulo">Registro de lector</h1>
+    <div>BiblioTech &middot; Página de práctica de Selenium WebDriver</div>
+</header>
+
+<main>
+    <div id="aviso" class="alerta">Bienvenido. Haz clic en este mensaje para cerrarlo.</div>
+
+    <fieldset>
+        <legend>1. Datos personales</legend>
+        <div class="fila">
+            <div>
+                <label class="campo" for="nombre">Nombre completo</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Nombres y apellidos">
+            </div>
+            <div>
+                <label class="campo" for="codigo">Código de lector (asignado)</label>
+                <input type="text" id="codigo" name="codigo" value="2026-0001" disabled>
+            </div>
+        </div>
+        <label class="campo" for="correo">Correo electrónico</label>
+        <input type="email" id="correo" name="correo" value="correo@ejemplo.com">
+        <label class="campo" for="comentario">Comentario</label>
+        <textarea id="comentario" name="comentario" rows="3">Escribe aquí tu comentario</textarea>
+    </fieldset>
+
+    <fieldset>
+        <legend>2. Turno de estudio</legend>
+        <div class="opciones">
+            <input type="radio" id="turnoManana" name="turno" value="Mañana"><label for="turnoManana">Mañana</label>
+            <input type="radio" id="turnoTarde" name="turno" value="Tarde"><label for="turnoTarde">Tarde</label>
+            <input type="radio" id="turnoNoche" name="turno" value="Noche"><label for="turnoNoche">Noche</label>
+        </div>
+    </fieldset>
+
+    <fieldset>
+        <legend>3. Temas de interés</legend>
+        <div class="opciones">
+            <input type="checkbox" id="intProgramacion" name="interes" value="Programación" checked><label for="intProgramacion">Programación</label>
+            <input type="checkbox" id="intRedes" name="interes" value="Redes"><label for="intRedes">Redes</label>
+            <input type="checkbox" id="intBaseDatos" name="interes" value="Base de datos"><label for="intBaseDatos">Base de datos</label>
+            <input type="checkbox" id="intDiseno" name="interes" value="Diseño web"><label for="intDiseno">Diseño web</label>
+        </div>
+    </fieldset>
+
+    <fieldset>
+        <legend>4. Carrera e idiomas</legend>
+        <div class="fila">
+            <div>
+                <label class="campo" for="carrera">Carrera (una opción)</label>
+                <select id="carrera" name="carrera">
+                    <option value="">-- Seleccione --</option>
+                    <option value="DSI">Desarrollo de Sistemas de Información</option>
+                    <option value="CON">Contabilidad</option>
+                    <option value="ENF">Enfermería Técnica</option>
+                    <option value="MEC">Mecatrónica Automotriz</option>
+                </select>
+            </div>
+            <div>
+                <label class="campo" for="idiomas">Idiomas (Ctrl + clic para varios)</label>
+                <select id="idiomas" name="idiomas" multiple size="4">
+                    <option value="es">Español</option>
+                    <option value="qu">Quechua</option>
+                    <option value="ay">Aymara</option>
+                    <option value="en">Inglés</option>
+                </select>
+            </div>
+        </div>
+    </fieldset>
+
+    <fieldset>
+        <legend>5. Foto del lector</legend>
+        <input type="file" id="foto" name="foto" accept="image/*">
+        <div id="nombreArchivo">Ningún archivo seleccionado</div>
+        <img id="vistaPrevia" alt="Vista previa de la foto">
+    </fieldset>
+
+    <div class="botones">
+        <button type="button" id="btnRegistrar">Registrar</button>
+        <button type="button" id="btnLimpiar">Limpiar</button>
+    </div>
+
+    <p id="mensaje"></p>
+
+    <div id="resultado">
+        <p><strong>Nombre:</strong> <span id="resNombre"></span></p>
+        <p><strong>Correo:</strong> <span id="resCorreo"></span></p>
+        <p><strong>Turno:</strong> <span id="resTurno"></span></p>
+        <p><strong>Intereses:</strong> <span id="resIntereses"></span></p>
+        <p><strong>Carrera:</strong> <span id="resCarrera"></span></p>
+        <p><strong>Idiomas:</strong> <span id="resIdiomas"></span></p>
+        <p><strong>Foto:</strong> <span id="resFoto"></span></p>
+    </div>
+</main>
+
+<script>
+    const $ = id => document.getElementById(id);
+
+    // Clic en el mensaje: se oculta
+    $('aviso').addEventListener('click', () => { $('aviso').style.display = 'none'; });
+
+    // Al elegir un archivo se muestra su nombre y una vista previa
+    $('foto').addEventListener('change', () => {
+        const archivo = $('foto').files[0];
+        if (!archivo) { $('nombreArchivo').textContent = 'Ningún archivo seleccionado'; return; }
+        $('nombreArchivo').textContent = 'Archivo: ' + archivo.name;
+        const lector = new FileReader();
+        lector.onload = e => { $('vistaPrevia').src = e.target.result; $('vistaPrevia').style.display = 'block'; };
+        lector.readAsDataURL(archivo);
+    });
+
+    $('btnRegistrar').addEventListener('click', () => {
+        const mensaje = $('mensaje');
+        const nombre = $('nombre').value.trim();
+        const turno = document.querySelector('input[name="turno"]:checked');
+        const carrera = $('carrera');
+        if (nombre === '') { mensaje.className = 'error'; mensaje.textContent = 'El nombre es obligatorio'; $('resultado').style.display = 'none'; return; }
+        if (!turno) { mensaje.className = 'error'; mensaje.textContent = 'Seleccione un turno'; $('resultado').style.display = 'none'; return; }
+        if (carrera.value === '') { mensaje.className = 'error'; mensaje.textContent = 'Seleccione una carrera'; $('resultado').style.display = 'none'; return; }
+
+        const intereses = Array.from(document.querySelectorAll('input[name="interes"]:checked')).map(c => c.value);
+        const idiomas = Array.from($('idiomas').selectedOptions).map(o => o.text);
+        const archivo = $('foto').files[0];
+
+        $('resNombre').textContent = nombre;
+        $('resCorreo').textContent = $('correo').value;
+        $('resTurno').textContent = turno.value;
+        $('resIntereses').textContent = intereses.length ? intereses.join(', ') : 'Ninguno';
+        $('resCarrera').textContent = carrera.options[carrera.selectedIndex].text;
+        $('resIdiomas').textContent = idiomas.length ? idiomas.join(', ') : 'Ninguno';
+        $('resFoto').textContent = archivo ? archivo.name : 'Sin foto';
+        $('resultado').style.display = 'block';
+        mensaje.className = 'ok';
+        mensaje.textContent = 'Registro exitoso';
+    });
+
+    $('btnLimpiar').addEventListener('click', () => { location.reload(); });
+</script>
+</body>
+</html>

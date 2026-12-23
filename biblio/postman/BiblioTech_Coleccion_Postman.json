@@ -1,0 +1,528 @@
+{
+	"info": {
+		"_postman_id": "9f8e7d6c-5b4a-3210-fedc-ba9876543210",
+		"name": "JSONPlaceholder - API Tests",
+		"description": "Colección de pruebas HTTP (CRUD) sobre la API pública JSONPlaceholder, organizada por carpetas lógicas y utilizando variables reutilizables.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Publicaciones",
+			"description": "Carpeta que agrupa las operaciones CRUD sobre el recurso /posts.",
+			"item": [
+				{
+					"name": "01 - Listar todas las publicaciones (GET)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Código de estado es 200 OK\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"pm.test(\"La respuesta es una lista JSON\", function () {",
+									"    pm.expect(pm.response.json()).to.be.an(\"array\");",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/posts",
+							"host": ["{{base_url}}"],
+							"path": ["posts"]
+						},
+						"description": "Obtiene el listado completo de publicaciones disponibles en JSONPlaceholder. No requiere parámetros obligatorios."
+					},
+					"response": [
+						{
+							"name": "Ejemplo Exitoso - 200 OK Listar Publicaciones",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/posts",
+									"host": ["{{base_url}}"],
+									"path": ["posts"]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								}
+							],
+							"body": "[\n  {\n    \"userId\": 1,\n    \"id\": 1,\n    \"title\": \"sunt aut facere repellat provident occaecati excepturi optio reprehenderit\",\n    \"body\": \"quia et suscipit\"\n  }\n]"
+						}
+					]
+				},
+				{
+					"name": "02 - Obtener publicación por ID (GET)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Código de estado es 200 OK\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/posts/{{resource_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["posts", "{{resource_id}}"]
+						},
+						"description": "Consulta una publicación específica utilizando la variable dinámica {{resource_id}} en la ruta."
+					},
+					"response": [
+						{
+							"name": "Ejemplo Exitoso - 200 OK Publicación por ID",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/posts/{{resource_id}}",
+									"host": ["{{base_url}}"],
+									"path": ["posts", "{{resource_id}}"]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								}
+							],
+							"body": "{\n  \"userId\": 1,\n  \"id\": 1,\n  \"title\": \"sunt aut facere repellat provident occaecati excepturi optio reprehenderit\",\n  \"body\": \"quia et suscipit\"\n}"
+						}
+					]
+				},
+				{
+					"name": "03 - Crear nueva publicación (POST)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Recurso creado correctamente (201 Created)\", function () {",
+									"    pm.response.to.have.status(201);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Nueva publicación de prueba QA\",\n  \"body\": \"Contenido generado desde Postman usando variables.\",\n  \"userId\": {{user_id}}\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/posts",
+							"host": ["{{base_url}}"],
+							"path": ["posts"]
+						},
+						"description": "Crea una nueva publicación enviando un objeto JSON en el Body con title, body y la variable {{user_id}}."
+					},
+					"response": [
+						{
+							"name": "Ejemplo Exitoso - 201 Created",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"title\": \"Nueva publicación de prueba QA\",\n  \"body\": \"Contenido generado desde Postman usando variables.\",\n  \"userId\": 1\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/posts",
+									"host": ["{{base_url}}"],
+									"path": ["posts"]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								}
+							],
+							"body": "{\n  \"title\": \"Nueva publicación de prueba QA\",\n  \"body\": \"Contenido generado desde Postman usando variables.\",\n  \"userId\": 1,\n  \"id\": 101\n}"
+						}
+					]
+				},
+				{
+					"name": "04 - Actualizar publicación completa (PUT)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Actualización completa exitosa (200 OK)\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": {{resource_id}},\n  \"title\": \"Título actualizado completamente con PUT\",\n  \"body\": \"Cuerpo reemplazado en su totalidad.\",\n  \"userId\": {{user_id}}\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/posts/{{resource_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["posts", "{{resource_id}}"]
+						},
+						"description": "Reemplaza todos los campos de la publicación identificada por {{resource_id}}."
+					},
+					"response": [
+						{
+							"name": "Ejemplo Exitoso - 200 OK PUT",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"id\": 1,\n  \"title\": \"Título actualizado completamente con PUT\",\n  \"body\": \"Cuerpo reemplazado en su totalidad.\",\n  \"userId\": 1\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/posts/{{resource_id}}",
+									"host": ["{{base_url}}"],
+									"path": ["posts", "{{resource_id}}"]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								}
+							],
+							"body": "{\n  \"id\": 1,\n  \"title\": \"Título actualizado completamente con PUT\",\n  \"body\": \"Cuerpo reemplazado en su totalidad.\",\n  \"userId\": 1\n}"
+						}
+					]
+				},
+				{
+					"name": "05 - Actualizar título parcialmente (PATCH)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Actualización parcial exitosa (200 OK)\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Solo título modificado mediante PATCH\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/posts/{{resource_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["posts", "{{resource_id}}"]
+						},
+						"description": "Modifica parcialmente solo el campo 'title' de la publicación {{resource_id}} sin alterar los demás atributos."
+					},
+					"response": [
+						{
+							"name": "Ejemplo Exitoso - 200 OK PATCH",
+							"originalRequest": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"title\": \"Solo título modificado mediante PATCH\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/posts/{{resource_id}}",
+									"host": ["{{base_url}}"],
+									"path": ["posts", "{{resource_id}}"]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								}
+							],
+							"body": "{\n  \"userId\": 1,\n  \"id\": 1,\n  \"title\": \"Solo título modificado mediante PATCH\",\n  \"body\": \"quia et suscipit\"\n}"
+						}
+					]
+				},
+				{
+					"name": "06 - Eliminar publicación (DELETE)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Eliminación exitosa (200 OK)\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/posts/{{resource_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["posts", "{{resource_id}}"]
+						},
+						"description": "Elimina la publicación identificada por {{resource_id}} del servidor."
+					},
+					"response": [
+						{
+							"name": "Ejemplo Exitoso - 200 OK DELETE",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/posts/{{resource_id}}",
+									"host": ["{{base_url}}"],
+									"path": ["posts", "{{resource_id}}"]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								}
+							],
+							"body": "{}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Usuarios",
+			"description": "Carpeta para consultas relacionadas al recurso /users.",
+			"item": [
+				{
+					"name": "07 - Consultar usuario por ID (GET)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Usuario encontrado (200 OK)\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/users/{{user_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["users", "{{user_id}}"]
+						},
+						"description": "Consulta los datos de un usuario específico mediante la variable {{user_id}}."
+					},
+					"response": [
+						{
+							"name": "Ejemplo Exitoso - 200 OK Usuario",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/users/{{user_id}}",
+									"host": ["{{base_url}}"],
+									"path": ["users", "{{user_id}}"]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								}
+							],
+							"body": "{\n  \"id\": 1,\n  \"name\": \"Leanne Graham\",\n  \"username\": \"Bret\",\n  \"email\": \"Sincere@april.biz\"\n}"
+						}
+					]
+				},
+				{
+					"name": "08 - Filtrar publicaciones por usuario (GET + Query Params)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Filtro por userId exitoso (200 OK)\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/posts?userId={{user_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["posts"],
+							"query": [
+								{
+									"key": "userId",
+									"value": "{{user_id}}",
+									"description": "ID del usuario cuyas publicaciones se desean filtrar"
+								}
+							]
+						},
+						"description": "Filtra las publicaciones pertenecientes al usuario {{user_id}} mediante parámetros de consulta (Query Params)."
+					},
+					"response": [
+						{
+							"name": "Ejemplo Exitoso - 200 OK Filtro por Usuario",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/posts?userId={{user_id}}",
+									"host": ["{{base_url}}"],
+									"path": ["posts"],
+									"query": [
+										{
+											"key": "userId",
+											"value": "{{user_id}}"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								}
+							],
+							"body": "[\n  {\n    \"userId\": 1,\n    \"id\": 1,\n    \"title\": \"sunt aut facere repellat provident occaecati excepturi optio reprehenderit\",\n    \"body\": \"quia et suscipit\"\n  }\n]"
+						}
+					]
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "https://jsonplaceholder.typicode.com",
+			"type": "string"
+		},
+		{
+			"key": "user_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "resource_id",
+			"value": "1",
+			"type": "string"
+		}
+	]
+}
+

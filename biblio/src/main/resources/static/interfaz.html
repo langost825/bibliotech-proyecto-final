@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Interfaz de usuario - BiblioTech</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f8; color: #222; }
+        header { background: #1f4e79; color: #fff; padding: 14px 24px; }
+        header h1 { margin: 0; font-size: 24px; }
+        main { max-width: 860px; margin: 18px auto; padding: 0 16px; }
+        section { background: #fff; border: 1px solid #d0d7de; border-radius: 8px; padding: 10px 16px 14px; margin-bottom: 14px; }
+        h2 { font-size: 17px; color: #1f4e79; margin: 4px 0 10px; }
+        button { border: 0; padding: 8px 14px; border-radius: 4px; cursor: pointer; color: #fff; background: #1f4e79; font-size: 14px; margin-right: 36px; }
+        .resultado { margin-top: 10px; font-weight: bold; color: #1a7f37; min-height: 18px; }
+        .fila { display: flex; gap: 48px; align-items: flex-start; flex-wrap: wrap; }
+        /* Menú con hover */
+        .menu { position: relative; display: inline-block; }
+        .menu-titulo { background: #6e7781; color: #fff; padding: 8px 16px; border-radius: 4px; cursor: default; }
+        .submenu { display: none; position: absolute; top: 34px; left: 0; background: #fff; border: 1px solid #d0d7de; border-radius: 4px; min-width: 180px; z-index: 5; box-shadow: 0 4px 10px rgba(0,0,0,.12); }
+        .submenu a { display: block; padding: 8px 12px; color: #1f4e79; text-decoration: none; }
+        .submenu a:hover { background: #e8eef4; }
+        .menu:hover .submenu { display: block; }
+        .caja { width: 190px; height: 64px; border: 2px dashed #6e7781; border-radius: 6px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 14px; user-select: none; background: #fafbfc; }
+        #menuContextual { display: none; position: absolute; background: #fff; border: 1px solid #d0d7de; border-radius: 4px; box-shadow: 0 4px 10px rgba(0,0,0,.15); z-index: 10; }
+        #menuContextual div { padding: 7px 14px; cursor: pointer; font-size: 14px; }
+        #menuContextual div:hover { background: #e8eef4; }
+        /* Arrastrar y soltar */
+        .libro { width: 170px; padding: 10px; background: #1a7f37; color: #fff; border-radius: 6px; cursor: grab; user-select: none; text-align: center; font-size: 14px; }
+        #zonaPrestamos { width: 260px; min-height: 90px; border: 2px dashed #1f4e79; border-radius: 8px; padding: 8px; background: #f0f5fa; }
+        #zonaPrestamos .titulo-zona { font-weight: bold; color: #1f4e79; margin-bottom: 6px; font-size: 14px; }
+        iframe { width: 100%; height: 150px; border: 1px solid #d0d7de; border-radius: 6px; }
+        #pregunta { font-size: 18px; font-weight: bold; letter-spacing: 1px; background: #fff8c5; padding: 6px 12px; border-radius: 4px; display: inline-block; margin-right: 44px; }
+        input[type=text] { padding: 6px 8px; font-size: 14px; width: 120px; margin-right: 44px; }
+        .error { color: #cf222e; }
+    </style>
+</head>
+<body>
+<header>
+    <h1 id="titulo">Interfaz de usuario</h1>
+    <div>BiblioTech &middot; Página de práctica de Selenium WebDriver</div>
+</header>
+
+<main>
+    <!-- 1. ALERTAS -->
+    <section id="seccionAlertas">
+        <h2>1. Alertas</h2>
+        <button id="btnAlerta">Mostrar alerta</button>
+        <button id="btnConfirmar">Eliminar libro</button>
+        <button id="btnPrompt">Ingresar nombre</button>
+        <p id="resultadoAlerta" class="resultado"></p>
+    </section>
+
+    <!-- 2. VENTANAS EMERGENTES -->
+    <section id="seccionVentanas">
+        <h2>2. Ventanas y pestañas</h2>
+        <button id="btnVentana">Abrir ventana de ayuda</button>
+        <a id="enlacePestana" href="ventana.html" target="_blank">Ver reglamento en otra pestaña</a>
+    </section>
+
+    <!-- 3. FRAMES -->
+    <section id="seccionFrame">
+        <h2>3. Frame (página dentro de otra página)</h2>
+        <iframe id="marcoBuscador" name="marcoBuscador" src="marco.html" title="Buscador de libros"></iframe>
+        <p id="textoPrincipal">Este texto está en la página principal, fuera del frame.</p>
+    </section>
+
+    <!-- 4. ACCIONES DEL RATÓN -->
+    <section id="seccionAcciones">
+        <h2>4. Acciones del ratón</h2>
+        <div class="fila">
+            <div class="menu" id="menuServicios">
+                <div class="menu-titulo">Servicios ▾</div>
+                <div class="submenu" id="submenu">
+                    <a href="#" id="opcionPrestamos">Préstamos</a>
+                    <a href="#" id="opcionReservas">Reservas</a>
+                    <a href="#" id="opcionHorarios">Horarios</a>
+                </div>
+            </div>
+            <div class="caja" id="cajaDobleClic">Haz doble clic aquí</div>
+            <div class="caja" id="cajaClicDerecho">Haz clic derecho aquí</div>
+        </div>
+        <div id="menuContextual">
+            <div id="opcionRenovar">Renovar préstamo</div>
+            <div id="opcionDevolver">Devolver libro</div>
+        </div>
+        <p id="resultadoAcciones" class="resultado"></p>
+    </section>
+
+    <!-- 5. ARRASTRAR Y SOLTAR -->
+    <section id="seccionArrastrar">
+        <h2>5. Arrastrar y soltar</h2>
+        <div class="fila">
+            <div>
+                <div class="libro" id="libroJava">Java desde cero</div>
+            </div>
+            <div id="zonaPrestamos"><div class="titulo-zona">Suelta aquí para prestar</div></div>
+        </div>
+        <p id="resultadoArrastrar" class="resultado"></p>
+    </section>
+
+    <!-- 6. CAPTCHA SENCILLO -->
+    <section id="seccionCaptcha">
+        <h2>6. Captcha sencillo</h2>
+        <span id="pregunta"></span>
+        <input type="text" id="respuestaCaptcha" placeholder="Respuesta">
+        <button id="btnVerificar">Verificar</button>
+        <p id="resultadoCaptcha" class="resultado"></p>
+    </section>
+</main>
+
+<script>
+    const $ = id => document.getElementById(id);
+
+    // 1. Alertas
+    $('btnAlerta').addEventListener('click', () => {
+        alert('Bienvenido a BiblioTech');
+        $('resultadoAlerta').textContent = 'Alerta cerrada';
+    });
+    $('btnConfirmar').addEventListener('click', () => {
+        const ok = confirm('¿Desea eliminar el libro?');
+        $('resultadoAlerta').textContent = ok ? 'Libro eliminado' : 'Operación cancelada';
+    });
+    $('btnPrompt').addEventListener('click', () => {
+        const nombre = prompt('Ingrese su nombre:');
+        $('resultadoAlerta').textContent = nombre ? 'Hola, ' + nombre : 'No ingresó nombre';
+    });
+
+    // 2. Ventana emergente
+    $('btnVentana').addEventListener('click', () => {
+        window.open('ventana.html', 'ayuda', 'width=600,height=420');
+    });
+
+    // 4. Acciones del ratón
+    $('opcionPrestamos').addEventListener('click', e => { e.preventDefault(); $('resultadoAcciones').textContent = 'Elegiste: Préstamos'; });
+    $('opcionReservas').addEventListener('click', e => { e.preventDefault(); $('resultadoAcciones').textContent = 'Elegiste: Reservas'; });
+    $('opcionHorarios').addEventListener('click', e => { e.preventDefault(); $('resultadoAcciones').textContent = 'Elegiste: Horarios'; });
+
+    $('cajaDobleClic').addEventListener('dblclick', () => {
+        $('cajaDobleClic').textContent = '¡Doble clic detectado!';
+    });
+
+    const menu = $('menuContextual');
+    $('cajaClicDerecho').addEventListener('contextmenu', e => {
+        e.preventDefault();
+        menu.style.left = e.pageX + 'px';
+        menu.style.top = e.pageY + 'px';
+        menu.style.display = 'block';
+    });
+    $('opcionRenovar').addEventListener('click', () => { menu.style.display = 'none'; $('resultadoAcciones').textContent = 'Préstamo renovado'; });
+    $('opcionDevolver').addEventListener('click', () => { menu.style.display = 'none'; $('resultadoAcciones').textContent = 'Libro devuelto'; });
+
+    // 5. Arrastrar y soltar (con eventos del ratón)
+    const libro = $('libroJava'), zona = $('zonaPrestamos');
+    let arrastrando = false, inicioX = 0, inicioY = 0;
+    libro.addEventListener('mousedown', e => {
+        arrastrando = true; inicioX = e.clientX; inicioY = e.clientY;
+        libro.style.position = 'relative'; libro.style.zIndex = 20; libro.style.pointerEvents = 'none';
+        e.preventDefault();
+    });
+    document.addEventListener('mousemove', e => {
+        if (!arrastrando) return;
+        libro.style.left = (e.clientX - inicioX) + 'px';
+        libro.style.top = (e.clientY - inicioY) + 'px';
+    });
+    document.addEventListener('mouseup', e => {
+        if (!arrastrando) return;
+        arrastrando = false;
+        libro.style.left = '0px'; libro.style.top = '0px'; libro.style.pointerEvents = '';
+        const destino = document.elementFromPoint(e.clientX, e.clientY);
+        if (destino && zona.contains(destino)) {
+            zona.appendChild(libro);
+            $('resultadoArrastrar').textContent = 'Prestaste: ' + libro.textContent;
+        }
+    });
+
+    // 6. Captcha sencillo: suma de dos números al azar
+    const a = Math.floor(Math.random() * 9) + 1, b = Math.floor(Math.random() * 9) + 1;
+    $('pregunta').textContent = '¿Cuánto es ' + a + ' + ' + b + '?';
+    $('btnVerificar').addEventListener('click', () => {
+        const correcto = Number($('respuestaCaptcha').value) === a + b;
+        $('resultadoCaptcha').className = 'resultado' + (correcto ? '' : ' error');
+        $('resultadoCaptcha').textContent = correcto ? 'Captcha correcto' : 'Captcha incorrecto';
+    });
+</script>
+</body>
+</html>

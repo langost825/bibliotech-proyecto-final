@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Buscador (frame)</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 10px 14px; background: #f6f8fa; font-size: 14px; }
+        input { padding: 6px 8px; width: 220px; }
+        button { padding: 7px 12px; border: 0; border-radius: 4px; background: #6e7781; color: #fff; cursor: pointer; }
+        #resultadoBusqueda { font-weight: bold; color: #1f4e79; margin-top: 8px; }
+    </style>
+</head>
+<body>
+<div id="tituloMarco"><strong>Buscador de libros</strong> (este contenido está dentro de un frame)</div>
+<p>
+    <input type="text" id="buscador" placeholder="Título del libro">
+    <button id="btnBuscar">Buscar</button>
+</p>
+<div id="resultadoBusqueda"></div>
+<script>
+    document.getElementById('btnBuscar').addEventListener('click', () => {
+        const texto = document.getElementById('buscador').value.trim();
+        document.getElementById('resultadoBusqueda').textContent =
+            texto ? 'Resultados para: ' + texto : 'Escriba un título';
+    });
+</script>
+</body>
+</html>
